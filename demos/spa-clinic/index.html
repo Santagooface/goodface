@@ -5,7 +5,7 @@
 <title>Spa & Clinic Demo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Massage, remedial therapy and skin treatments. Book online in under a minute, claim health fund rebates on the spot.">
-<meta name="theme-color" content="#EFE7DA">
+<meta name="theme-color" content="#1F3A2D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400..700&display=swap">
@@ -239,7 +239,7 @@ img,svg{display:block;max-width:100%}
 .tx-note svg{width:16px;height:16px;flex:none}
 
 /* ============ Rebates band ============ */
-.band{background:var(--sand-2)}
+.band{background:transparent}
 .band .lede,.band .rsteps p{color:var(--muted)}
 .rebate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:clamp(2rem,6vw,5rem);align-items:start}
 .rsteps{display:grid;gap:1rem;margin-top:2rem}
@@ -291,8 +291,8 @@ img,svg{display:block;max-width:100%}
 .step p{color:var(--muted);font-size:var(--text-sm);max-width:36ch}
 
 /* ============ Automations ============ */
-.dark{background:radial-gradient(50rem 30rem at 90% 10%,rgba(212,188,151,.10),transparent 70%),var(--forest);color:var(--on-forest);position:relative}
-.dark::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:var(--forest);-webkit-mask:var(--wave) bottom/100% 100% no-repeat;mask:var(--wave) bottom/100% 100% no-repeat}
+.dark{color:var(--on-forest);position:relative}
+.dark::before{display:none;content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:var(--forest);-webkit-mask:var(--wave) bottom/100% 100% no-repeat;mask:var(--wave) bottom/100% 100% no-repeat}
 :root{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C150 2 300 0 450 14s300 26 450 10 225-24 300-16V40z'/%3E%3C/svg%3E")}
 .dark .eyebrow{color:var(--forest-clay)}
 .dark .eyebrow::before{background:var(--forest-clay)}
@@ -650,7 +650,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
 
 
 /* ============ Rituals: side-scrolling treatment gallery ============ */
-.rituals{position:relative;background:var(--sand-2);padding-block:var(--section)}
+.rituals{position:relative;padding-block:var(--section)}
 .rituals__pin{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.5rem,3vw,2.25rem)}
 .rituals__pin>*{min-width:0}
 .rituals__head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
@@ -714,6 +714,82 @@ html.is-modal,html.is-modal body{overflow:hidden}
 .pick-note{font-size:var(--text-sm);color:var(--muted);margin-top:.2rem}
 .group-lbl span{text-transform:none;letter-spacing:0;font-weight:500;opacity:.85}
 .tx-choice .dur[aria-pressed="true"]::before{content:"";width:.8rem;height:.8rem;margin-left:-.25rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+
+/* ============ Section tones: forest leads, beiges fade from one section into the next ============ */
+:root{--s-forest:#1F3A2D;--s-forest-deep:#18302A;--s-forest-2:#2A4C3C;--s-sand1:#F3EBDE;--s-sand2:#E8DAC4;--s-sand3:#DDCBAF;--fade:calc(var(--section)*.85)}
+:root[data-theme="dark"]{--s-forest:#13241B;--s-forest-deep:#0D1A13;--s-forest-2:#1C3327;--s-sand1:#121A15;--s-sand2:#16201A;--s-sand3:#1A261F}
+@media (prefers-color-scheme:dark){:root[data-theme="system"]{--s-forest:#13241B;--s-forest-deep:#0D1A13;--s-forest-2:#1C3327;--s-sand1:#121A15;--s-sand2:#16201A;--s-sand3:#1A261F}}
+[data-tone]{--bg:var(--s-sand1);background:linear-gradient(180deg,var(--bg) 0,var(--bg) calc(100% - var(--fade)),var(--next,var(--bg)) 100%)}
+[data-tone="forest"]{--bg:var(--s-forest)}
+[data-tone="forest-deep"]{--bg:var(--s-forest-deep)}
+[data-tone="sand2"]{--bg:var(--s-sand2)}
+[data-tone="sand3"]{--bg:var(--s-sand3)}
+.tone-dark,[data-tone^="forest"]{
+  --ground:#1F3A2D; --surface:rgba(241,233,220,.06); --raised:rgba(241,233,220,.1); --sunk:rgba(0,0,0,.18);
+  --ink:#F1E9DC; --ink-2:#DDD3C3; --muted:#C2B8A6;
+  --line:rgba(241,233,220,.14); --line-strong:rgba(241,233,220,.3);
+  --accent:#D4BC97; --accent-hover:#E2CCA8; --on-accent:#1F3A2D; --accent-soft:rgba(212,188,151,.16);
+  --clay:#D4BC97; --clay-deep:#DCC6A3; --clay-soft:rgba(212,188,151,.25);
+  --sky-1:#2E5040; --sky-2:#24412F; --sun:#B99E74; --dune-1:#C9B08A; --dune-2:#B39672; --obj:#F1E9DC; --obj-soft:rgba(241,233,220,.14); --stone:#D4BC97;
+  --ok:#8FD3AE; --ok-soft:rgba(143,211,174,.14);
+  color:var(--ink)}
+.tone-light,[data-tone^="forest"] .next-card,[data-tone^="forest"] .phone,[data-tone^="forest"] .ritual:not(.ritual--more) .ritual__in,[data-tone^="forest"] .card{
+  --ground:#EFE7DA; --surface:#F6F1E8; --raised:#FBF8F2; --sunk:#E5DACA; --sand-2:#E4D7C3;
+  --ink:#1E2C24; --ink-2:#3A4840; --muted:#615949;
+  --line:rgba(30,44,36,.12); --line-strong:rgba(30,44,36,.26);
+  --accent:#2F5B45; --accent-hover:#244A37; --on-accent:#F6F1E8; --accent-soft:#D9E0CF;
+  --clay:#9C7D5B; --clay-deep:#7A5F42; --clay-soft:#DDCDB5;
+  --glow:#E2D0B4;
+  --forest:#1F3A2D; --on-forest:#F1E9DC; --forest-clay:#D4BC97;
+  --ok:#2D6F4F; --ok-soft:#DCEBE1; --warn:#8A5A12; --warn-soft:#F1E7D4; --danger:#9E3A2C; --danger-soft:#F2DEDA;
+  --bubble-me:#1E2C24; --on-bubble-me:#F6F1E8; --bubble-shop:#FBF8F2;
+  --voucher-a:#1F3A2D; --voucher-b:#4A6B55; --on-voucher:#F3ECDF;
+  --sky-1:#F3E6D2; --sky-2:#E7D3B6; --sun:#F0D9B5; --dune-1:#D9C3A3; --dune-2:#C6AA84; --obj:#2F5B45; --obj-soft:#DCE3D2; --stone:#6E6152;
+  --shadow-1:0 1px 2px rgba(30,44,36,.06),0 1px 1px rgba(30,44,36,.04);
+  --shadow-2:0 22px 50px -24px rgba(60,45,25,.32),0 2px 6px rgba(30,44,36,.05);
+  color:var(--ink)}
+:root[data-theme="dark"] .tone-light,:root[data-theme="dark"] [data-tone^="forest"] :is(.next-card,.phone,.ritual:not(.ritual--more) .ritual__in,.card){
+    --ground:#121A15; --surface:#18221C; --raised:#1F2B24; --sunk:#0C120E; --sand-2:#17211B;
+    --ink:#EEE6D8; --ink-2:#D3CABB; --muted:#A79E8E;
+    --line:rgba(238,230,216,.10); --line-strong:rgba(238,230,216,.22);
+    --accent:#9DC3A7; --accent-hover:#B2D2BA; --on-accent:#0F1A13; --accent-soft:#1F3127;
+    --clay:#C9AE88; --clay-deep:#D2B994; --clay-soft:#3A3124;
+    --glow:#33302A;
+    --forest:#0B140F; --on-forest:#EEE6D8; --forest-clay:#D4BC97;
+    --ok:#6CC596; --ok-soft:#1A2E23; --warn:#E0AA55; --warn-soft:#32291A; --danger:#E8877A; --danger-soft:#3A201C;
+    --bubble-me:#EEE6D8; --on-bubble-me:#15201B; --bubble-shop:#243029;
+    --voucher-a:#132620; --voucher-b:#3C5E48; --on-voucher:#F1E9DC;
+    --sky-1:#2A2A22; --sky-2:#1E241D; --sun:#4A3F2E; --dune-1:#2E3A2F; --dune-2:#25332A; --obj:#D7C29E; --obj-soft:#3A4A3D; --stone:#A8947A;
+    --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 26px 60px -26px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4);
+    color-scheme:dark;}
+@media (prefers-color-scheme:dark){:root[data-theme="system"] .tone-light,:root[data-theme="system"] [data-tone^="forest"] :is(.next-card,.phone,.ritual:not(.ritual--more) .ritual__in,.card){
+    --ground:#121A15; --surface:#18221C; --raised:#1F2B24; --sunk:#0C120E; --sand-2:#17211B;
+    --ink:#EEE6D8; --ink-2:#D3CABB; --muted:#A79E8E;
+    --line:rgba(238,230,216,.10); --line-strong:rgba(238,230,216,.22);
+    --accent:#9DC3A7; --accent-hover:#B2D2BA; --on-accent:#0F1A13; --accent-soft:#1F3127;
+    --clay:#C9AE88; --clay-deep:#D2B994; --clay-soft:#3A3124;
+    --glow:#33302A;
+    --forest:#0B140F; --on-forest:#EEE6D8; --forest-clay:#D4BC97;
+    --ok:#6CC596; --ok-soft:#1A2E23; --warn:#E0AA55; --warn-soft:#32291A; --danger:#E8877A; --danger-soft:#3A201C;
+    --bubble-me:#EEE6D8; --on-bubble-me:#15201B; --bubble-shop:#243029;
+    --voucher-a:#132620; --voucher-b:#3C5E48; --on-voucher:#F1E9DC;
+    --sky-1:#2A2A22; --sky-2:#1E241D; --sun:#4A3F2E; --dune-1:#2E3A2F; --dune-2:#25332A; --obj:#D7C29E; --obj-soft:#3A4A3D; --stone:#A8947A;
+    --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 26px 60px -26px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4);
+    color-scheme:dark;}}
+.hero{padding-bottom:var(--fade)}
+.rituals.is-pinned{padding-bottom:var(--fade)}
+.drift{z-index:1}
+.site-header{background:var(--s-forest)}
+.site-header.is-scrolled{background:color-mix(in srgb,var(--s-forest) 90%,transparent);border-color:rgba(241,233,220,.1)}
+body{background:var(--s-forest)}
+[data-tone^="forest"] .orb__ring{opacity:.7}
+[data-tone^="forest"] .orb__ring:nth-child(3){background:var(--s-forest-2);border-color:rgba(212,188,151,.3);box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+[data-tone^="forest"] .orb__word{color:#E9D2A8}
+[data-tone^="forest"] .hero__visual::before{box-shadow:inset 0 0 0 1px rgba(212,188,151,.22)}
+.ticker{background:transparent!important}
+.final{background:radial-gradient(60% 50% at 50% 30%,rgba(212,188,151,.16),transparent 70%),var(--s-forest-2)!important;box-shadow:0 0 0 1px rgba(212,188,151,.18),0 40px 90px -40px rgba(0,0,0,.6)}
+.ritual--more .ritual__in{background:radial-gradient(70% 45% at 50% 10%,rgba(212,188,151,.16),transparent 70%),var(--s-forest-2)!important;box-shadow:0 0 0 1px rgba(212,188,151,.18)}
 
 /* ============ Responsive ============ */
 @media (max-width:1080px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -795,7 +871,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
 <div class="drift" id="drift" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-<header class="site-header" id="siteHeader">
+<header class="site-header tone-dark" id="siteHeader">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Spa and Clinic, back to top">
       <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
@@ -816,7 +892,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </div>
 </header>
 
-<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+<nav class="mobile-menu tone-dark" id="mobileMenu" aria-label="Mobile" hidden>
   <a href="#rituals" style="--i:0">Treatments <svg><use href="#i-arrow"/></svg></a>
   <a href="#treatments" style="--i:1">Prices <svg><use href="#i-arrow"/></svg></a>
   <a href="#rebates" style="--i:2">Health funds <svg><use href="#i-arrow"/></svg></a>
@@ -829,7 +905,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
 
 <main id="top">
   <!-- ============ HERO ============ -->
-  <section class="hero" aria-labelledby="heroTitle">
+  <section class="hero" data-tone="forest" aria-labelledby="heroTitle">
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="status" id="status"><span class="status__dot" aria-hidden="true"></span><span id="statusText">Checking hours…</span></p>
@@ -861,7 +937,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ RITUALS (side-scrolling gallery) ============ -->
-  <section class="rituals" id="rituals" aria-labelledby="ritTitle">
+  <section class="rituals" data-tone="forest-deep" id="rituals" aria-labelledby="ritTitle">
     <div class="rituals__pin">
       <div class="wrap rituals__head">
         <div class="section__head" data-reveal style="margin:0">
@@ -883,7 +959,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ TREATMENTS ============ -->
-  <section class="section" id="treatments" aria-labelledby="txTitle">
+  <section class="section" data-tone="sand1" id="treatments" aria-labelledby="txTitle">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Prices</p>
@@ -905,7 +981,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ REBATES ============ -->
-  <section class="section band" id="rebates" aria-labelledby="rebTitle">
+  <section class="section band" data-tone="sand2" id="rebates" aria-labelledby="rebTitle">
     <div class="wrap rebate">
       <div data-reveal>
         <div class="section__head" style="margin-bottom:0">
@@ -930,7 +1006,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ TEAM ============ -->
-  <section class="section" id="team" aria-labelledby="teamTitle">
+  <section class="section" data-tone="sand3" id="team" aria-labelledby="teamTitle">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Therapists</p>
@@ -942,7 +1018,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ HOW ============ -->
-  <section class="section section--flush" aria-labelledby="howTitle">
+  <section class="section section--flush" data-tone="sand2" aria-labelledby="howTitle">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">How booking works</p>
@@ -957,7 +1033,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ AUTOMATIONS ============ -->
-  <section class="section dark" id="automations" aria-labelledby="autoTitle">
+  <section class="section dark" data-tone="forest" id="automations" aria-labelledby="autoTitle">
     <div class="wrap auto">
       <div>
         <div class="section__head" data-reveal>
@@ -978,7 +1054,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ REFILL ============ -->
-  <section class="section" id="refill" aria-labelledby="refillTitle">
+  <section class="section" data-tone="sand1" id="refill" aria-labelledby="refillTitle">
     <div class="wrap refill">
       <div>
         <div class="section__head" data-reveal style="margin-bottom:0">
@@ -1010,7 +1086,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ VOUCHERS ============ -->
-  <section class="section section--flush" id="vouchers" aria-labelledby="vTitle">
+  <section class="section section--flush" data-tone="sand2" id="vouchers" aria-labelledby="vTitle">
     <div class="wrap voucher">
       <div class="vcard-wrap" data-reveal>
         <div class="vcard" id="vcard" aria-label="Gift voucher preview">
@@ -1049,7 +1125,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ REVIEWS ============ -->
-  <section class="section" id="reviews" aria-labelledby="revTitle">
+  <section class="section" data-tone="sand3" id="reviews" aria-labelledby="revTitle">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Reviews</p>
@@ -1070,7 +1146,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ VISIT ============ -->
-  <section class="section section--flush" id="visit" aria-labelledby="visitTitle">
+  <section class="section section--flush" data-tone="sand2" id="visit" aria-labelledby="visitTitle">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Visit</p>
@@ -1105,7 +1181,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact" aria-labelledby="contactTitle">
+  <section class="section" data-tone="sand1" id="contact" aria-labelledby="contactTitle">
     <div class="wrap contact">
       <div data-reveal>
         <div class="section__head" style="margin-bottom:0">
@@ -1142,7 +1218,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="section section--flush" id="faq" aria-labelledby="faqTitle">
+  <section class="section section--flush" data-tone="sand2" id="faq" aria-labelledby="faqTitle">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Questions</p>
@@ -1158,7 +1234,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" data-tone="forest">
     <div class="wrap"><div class="final" data-reveal>
       <svg class="leafmark" aria-hidden="true"><use href="#mark"/></svg>
       <h2>Your hour <em>is waiting.</em></h2>
@@ -1168,7 +1244,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </section>
 </main>
 
-<footer class="footer">
+<footer class="footer" data-tone="forest-deep">
   <div class="wrap">
     <div>
       <a class="brand" href="#top"><svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg><span class="brand__name">Spa &amp; Clinic<small>Massage · Remedial · Skin</small></span></a>
@@ -1180,7 +1256,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   </div>
 </footer>
 
-<div class="bookbar" id="bookbar"><div class="row"><div class="info"><span>Next available</span><b id="barNext">—</b></div><button class="btn btn--primary js-book" type="button">Book now <svg class="arrow" width="16" height="16"><use href="#i-arrow"/></svg></button></div></div>
+<div class="bookbar tone-dark" id="bookbar"><div class="row"><div class="info"><span>Next available</span><b id="barNext">—</b></div><button class="btn btn--primary js-book" type="button">Book now <svg class="arrow" width="16" height="16"><use href="#i-arrow"/></svg></button></div></div>
 
 <div class="demo" id="demo">
   <div class="demo__panel" id="demoPanel" hidden>
@@ -1852,7 +1928,7 @@ function setupRituals(){
   const gap = () => parseFloat(getComputedStyle(track).columnGap) || 20;
   const step = () => (cards[0]?.offsetWidth || 300) + gap();
   const progress = () => {
-    if (pinned){ const total = sec.offsetHeight - innerHeight; return total > 0 ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total)) : 0; }
+    if (pinned){ const total = sec.offsetHeight - innerHeight - parseFloat(getComputedStyle(sec).paddingBottom); return total > 0 ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total)) : 0; }
     const m = vp.scrollWidth - vp.clientWidth; return m > 0 ? vp.scrollLeft / m : 0;
   };
   function paint(){
@@ -1878,14 +1954,14 @@ function setupRituals(){
     track.style.transform = "";
     if (pinned){
       maxX = Math.max(0, track.scrollWidth - pin.clientWidth);
-      sec.style.height = (innerHeight + maxX) + "px";
+      sec.style.height = (innerHeight + maxX + parseFloat(getComputedStyle(sec).paddingBottom)) + "px";
       cur = target = progress() * maxX;
       track.style.transform = `translate3d(${-cur}px,0,0)`;
     } else { sec.style.height = ""; arts.forEach(a => a && a.style.removeProperty("--px")); }
     paint();
   };
   const go2 = dir => {
-    if (pinned){ const total = sec.offsetHeight - innerHeight; scrollTo({top: scrollY + dir * step() * (total / Math.max(1, maxX)), behavior: "smooth"}); }
+    if (pinned){ const total = sec.offsetHeight - innerHeight - parseFloat(getComputedStyle(sec).paddingBottom); scrollTo({top: scrollY + dir * step() * (total / Math.max(1, maxX)), behavior: "smooth"}); }
     else vp.scrollBy({left: dir * step(), behavior: motionOn() ? "smooth" : "auto"});
   };
   prev.addEventListener("click", () => go2(-1));
@@ -1898,7 +1974,7 @@ function setupRituals(){
     if (!pinned) return;
     const c = e.target.closest(".ritual"); if (!c) return;
     const x = Math.min(maxX, Math.max(0, c.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft)));
-    scrollTo({top: sec.offsetTop + (maxX ? x / maxX : 0) * (sec.offsetHeight - innerHeight), behavior: "auto"});
+    scrollTo({top: sec.offsetTop + (maxX ? x / maxX : 0) * (sec.offsetHeight - innerHeight - parseFloat(getComputedStyle(sec).paddingBottom)), behavior: "auto"});
   });
   ritLayout();
   document.fonts?.ready.then(() => ritLayout());
@@ -1966,9 +2042,15 @@ $("#copyPhone").addEventListener("click", async e => {
   setTimeout(() => btn.textContent = "Copy number", 2200);
 });
 
+/* ================= Section fades ================= */
+function setupTones(){
+  const secs = $$("[data-tone]");
+  secs.forEach((el,i) => { const nx = secs[i+1]; el.style.setProperty("--next", nx ? `var(--s-${nx.dataset.tone})` : `var(--s-${el.dataset.tone})`); });
+}
+
 /* ================= Boot ================= */
 $("#yr").textContent = new Date().getFullYear();
-renderStatus(); renderHours(); renderNext(); renderTicker(); renderTreatments(); renderChecker(); renderTeam(); setupRituals();
+setupTones(); renderStatus(); renderHours(); renderNext(); renderTicker(); renderTreatments(); renderChecker(); renderTeam(); setupRituals();
 renderAutoTabs(); renderRate(); setupVoucher(); setupLead(); setupDrift(); setupCursor(); setupMagnetic();
 AUTOS[0].script.forEach(s => $("#thread").appendChild(buildMsg(s)));
 setupReveal(); setupInView();
