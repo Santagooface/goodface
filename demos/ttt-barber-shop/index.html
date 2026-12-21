@@ -917,6 +917,49 @@ html.is-modal,html.is-modal body{overflow:hidden}
   .book-badge{right:-.2rem;bottom:-2.6rem;width:4.6rem}
   .hero__over{font-size:.7rem;letter-spacing:.34em}
 }
+
+/* ============ First screen: logo-led and simple ============ */
+.hero{min-height:calc(100vh - 4.25rem);min-height:calc(100svh - 4.25rem);display:flex;flex-direction:column;justify-content:center;padding-top:clamp(1.5rem,4vw,3rem)}
+.hero__stage{display:grid;justify-items:center;text-align:center;gap:clamp(.7rem,1.6vw,1.1rem)}
+.hero__emblem-wrap{position:relative;width:clamp(10.5rem,5rem + 15vw,17.5rem);aspect-ratio:1;margin-bottom:clamp(.6rem,2vw,1.4rem)}
+.hero__emblem-wrap::before,.hero__emblem-wrap::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero__emblem-wrap::before{inset:-9%;border:1px solid rgba(216,178,90,.35);box-shadow:0 0 80px -10px rgba(216,178,90,.35)}
+.hero__emblem-wrap::after{inset:-18%;border:1px dashed rgba(216,178,90,.22)}
+.motion .hero__emblem-wrap::after{animation:spin 60s linear infinite}
+.motion .hero__emblem-wrap::before{animation:halo 5s ease-in-out infinite}
+@keyframes halo{50%{box-shadow:0 0 120px -6px rgba(216,178,90,.55);border-color:rgba(216,178,90,.6)}}
+.hero-emblem{position:absolute;inset:0;width:100%;height:100%}
+.motion .hero-emblem{animation:emblem-in 1.4s var(--ease) both,float 7s ease-in-out 1.4s infinite}
+@keyframes emblem-in{from{opacity:0;transform:scale(.86)}}
+.hero__emblem-wrap .book-badge{right:-34%;bottom:-4%;width:clamp(4.8rem,3.4rem + 3vw,6.6rem)}
+.hero__over{margin:0;justify-content:center}
+.hero__over::before,.hero__over::after{width:3rem}
+.hero__title{text-align:center}
+.hero__title .l1{font-size:1.04em}
+.hero__title .l2{font-size:clamp(2.3rem,1.1rem + 3.8vw,4.6rem)}
+.hero__sub{font-family:var(--font-body);font-size:var(--text-md);color:var(--muted);letter-spacing:.02em}
+.hero__cta{justify-content:center;margin-top:.4rem}
+.hero .ticker{margin-top:clamp(2.5rem,6vw,4.5rem)}
+
+/* ============ Barber poles down both sides, always turning ============ */
+.pole-rail{display:none}
+.side-pole{position:fixed;top:0;bottom:0;width:18px;z-index:65;pointer-events:none;overflow:visible;box-shadow:0 0 24px rgba(216,178,90,.18)}
+.side-pole.left{left:0}.side-pole.right{right:0}
+.side-pole::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,var(--pole-red) 0 14px,#F4EEE2 14px 28px,var(--pole-blue) 28px 42px,#F4EEE2 42px 56px)}
+.side-pole.right::before{background:repeating-linear-gradient(60deg,var(--pole-red) 0 14px,#F4EEE2 14px 28px,var(--pole-blue) 28px 42px,#F4EEE2 42px 56px)}
+.motion .side-pole::before{animation:pole-turn 2.4s linear infinite}
+@keyframes pole-turn{to{background-position:0 112px}}
+.side-pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(255,255,255,.34) 30%,rgba(255,255,255,.06) 55%,rgba(0,0,0,.68));box-shadow:inset 2px 0 0 #C9A24A,inset -2px 0 0 #C9A24A}
+.side-pole .collar{position:absolute;left:-4px;right:-4px;top:0;height:24px;border-radius:5px;background:var(--gold-grad);box-shadow:0 0 16px rgba(216,178,90,.7),inset 0 -3px 0 rgba(0,0,0,.25);z-index:1;transition:transform .15s linear}
+.side-pole .cap{position:absolute;left:-3px;right:-3px;height:10px;background:var(--gold-grad);z-index:1}
+.side-pole .cap.top{top:0;border-radius:0 0 6px 6px}.side-pole .cap.bot{bottom:0;border-radius:6px 6px 0 0}
+@media (max-width:720px){
+  .side-pole{width:8px}
+  .side-pole::after{box-shadow:inset 1px 0 0 #C9A24A,inset -1px 0 0 #C9A24A}
+  .side-pole .collar{left:-2px;right:-2px;height:18px}
+  .side-pole .cap{left:-2px;right:-2px;height:7px}
+  .hero__emblem-wrap .book-badge{right:-26%;bottom:-6%;width:4.4rem}
+}
 </style>
 
 <!-- Symbols reused across the page -->
@@ -948,6 +991,8 @@ html.is-modal,html.is-modal body{overflow:hidden}
 </svg>
 
 <div class="pole-rail" aria-hidden="true"><span id="poleRail"></span></div>
+<div class="side-pole left" aria-hidden="true"><i class="cap top"></i><i class="collar"></i><i class="cap bot"></i></div>
+<div class="side-pole right" aria-hidden="true"><i class="cap top"></i><i class="collar"></i><i class="cap bot"></i></div>
 <div class="drift" id="drift" aria-hidden="true"></div>
 <div id="ambient" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><canvas id="dust"></canvas></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
@@ -987,38 +1032,23 @@ html.is-modal,html.is-modal body{overflow:hidden}
   <!-- ============ HERO ============ -->
   <section class="hero" data-tone="noir" aria-labelledby="heroTitle">
     <div class="hero__atmos" aria-hidden="true"><span class="ray r1"></span><span class="ray r2"></span><span class="smoke" style="--x:8%;--d:26s;--dx:-6vw;--rot:18deg;--delay:-2s"></span><span class="smoke" style="--x:30%;--d:34s;--dx:5vw;--rot:-22deg;--delay:-11s"></span><span class="smoke" style="--x:55%;--d:29s;--dx:-4vw;--rot:25deg;--delay:-6s"></span><span class="smoke" style="--x:74%;--d:37s;--dx:7vw;--rot:-15deg;--delay:-17s"></span><span class="smoke" style="--x:18%;--d:41s;--dx:3vw;--rot:30deg;--delay:-23s"></span><span class="smoke" style="--x:88%;--d:32s;--dx:-8vw;--rot:-28deg;--delay:-28s"></span></div>
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="status" id="status"><span class="status__dot" aria-hidden="true"></span><span id="statusText">Checking hours…</span></p>
-        <p class="hero__over">The TTT Barber Shop</p>
-        <div class="hero__headline">
-        <h1 class="hero__title" id="heroTitle">
-          <span class="l1"><span class="sr-only">Precision</span><span class="ch" aria-hidden="true" style="--i:0">P</span><span class="ch" aria-hidden="true" style="--i:1">r</span><span class="ch" aria-hidden="true" style="--i:2">e</span><span class="ch" aria-hidden="true" style="--i:3">c</span><span class="ch" aria-hidden="true" style="--i:4">i</span><span class="ch" aria-hidden="true" style="--i:5">s</span><span class="ch" aria-hidden="true" style="--i:6">i</span><span class="ch" aria-hidden="true" style="--i:7">o</span><span class="ch" aria-hidden="true" style="--i:8">n</span></span>
-          <span class="l2">in every <span class="cut">cut.<span class="cut__dash" aria-hidden="true"></span><span class="cut__solid" aria-hidden="true"></span><span class="cut__track" aria-hidden="true"><span class="cut__scissors"><svg class="scis" viewBox="0 0 100 100"><use href="#scissors"/></svg></span></span></span></span>
-        </h1>
+    <div class="wrap hero__stage">
+      <div class="hero__emblem-wrap">
+        <span class="emblem hero-emblem" aria-hidden="true"><img src="ttt-logo.jpg" alt="" width="560" height="560"></span>
         <button class="book-badge js-book" type="button" aria-label="Book yours">
           <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bbp" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#bbp" textLength="232">BOOK YOURS · BOOK YOURS · </textPath></text></svg>
           <span class="core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
-        </div>
-        <p class="lede"><b>More than a haircut.</b> Pick your barber, pick a time, and hold it with a $10 deposit that comes off your bill. You get a text to confirm it and another to remind you. No phone tag, no waiting around.</p>
-        <div class="hero__cta">
-          <button class="btn btn--primary btn--lg js-book magnetic" type="button">Book a chair <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
-          <a class="btn btn--ghost btn--lg" href="#services">See prices</a>
-        </div>
-        <ul class="hero__facts">
-          <li><svg><use href="#i-check"/></svg>No account needed</li>
-          <li><svg><use href="#i-check"/></svg>Free changes up to 24 hours out</li>
-          <li><svg><use href="#i-check"/></svg>Reminder text before every visit</li>
-        </ul>
       </div>
-      <div class="next-wrap">
-      <span class="emblem" aria-hidden="true"><img src="ttt-logo.jpg" alt="" width="320" height="320"></span>
-      <aside class="next-card" aria-labelledby="nextTitle">
-        <div class="next-card__head"><h2 id="nextTitle">Next free chairs</h2><span class="live">Live</span></div>
-        <div class="next-list" id="nextSlots"></div>
-        <div class="next-card__foot"><span>Tap a time to hold it</span><span class="mono">Deposit $10</span></div>
-      </aside>
+      <p class="hero__over">TTT Barber</p>
+      <h1 class="hero__title" id="heroTitle">
+        <span class="l1"><span class="sr-only">More than</span><span class="ch" aria-hidden="true" style="--i:0">M</span><span class="ch" aria-hidden="true" style="--i:1">o</span><span class="ch" aria-hidden="true" style="--i:2">r</span><span class="ch" aria-hidden="true" style="--i:3">e</span><span class="ch" aria-hidden="true" style="--i:4">&nbsp;</span><span class="ch" aria-hidden="true" style="--i:5">t</span><span class="ch" aria-hidden="true" style="--i:6">h</span><span class="ch" aria-hidden="true" style="--i:7">a</span><span class="ch" aria-hidden="true" style="--i:8">n</span></span>
+        <span class="l2">a <span class="cut">haircut.<span class="cut__dash" aria-hidden="true"></span><span class="cut__solid" aria-hidden="true"></span><span class="cut__track" aria-hidden="true"><span class="cut__scissors"><svg class="scis" viewBox="0 0 100 100"><use href="#scissors"/></svg></span></span></span></span>
+      </h1>
+      <p class="hero__sub">Precision in every cut.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary btn--lg js-book magnetic" type="button">Book a chair <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn--ghost btn--lg" href="#services">See prices</a>
       </div>
     </div>
     <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
@@ -1030,7 +1060,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
       <div class="wrap cuts__head">
         <div class="section__head" data-reveal style="margin:0">
           <p class="eyebrow">The cuts</p>
-          <h2 class="h2" id="cutsTitle">Find your cut. <em>Then book it.</em></h2>
+          <h2 class="h2" id="cutsTitle">Find your <em>cut.</em></h2>
         </div>
         <div class="cuts__ctrl">
           <span class="cuts__hint" id="cutsHint">Scroll to browse</span>
@@ -1051,8 +1081,8 @@ html.is-modal,html.is-modal body{overflow:hidden}
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Full price list</p>
-        <h2 class="h2" id="svcTitle">The price on the list is <em>the price you pay.</em></h2>
-        <p class="lede">Every time includes a consult and a clean-up. Pick one, pick a time, and you are done.</p>
+        <h2 class="h2" id="svcTitle">Clear prices. <em>No surprises.</em></h2>
+        <p class="lede">Every cut includes a consult and a clean finish.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Service categories" id="svcTabs" data-reveal>
         <span class="tabs__ink" aria-hidden="true"></span>
@@ -1071,8 +1101,8 @@ html.is-modal,html.is-modal body{overflow:hidden}
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">The barbers</p>
-        <h2 class="h2" id="teamTitle">Three chairs. Book the one you like.</h2>
-        <p class="lede">Every barber keeps their own calendar, so the times you see are the times that are actually free.</p>
+        <h2 class="h2" id="teamTitle">Three chairs. <em>Pick yours.</em></h2>
+        <p class="lede">Every time you see is really free.</p>
       </div>
       <div class="team" id="teamGrid"></div>
     </div>
@@ -1083,12 +1113,12 @@ html.is-modal,html.is-modal body{overflow:hidden}
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">How booking works</p>
-        <h2 class="h2" id="howTitle">Booked before the kettle boils.</h2>
+        <h2 class="h2" id="howTitle">Booked in <em>a minute.</em></h2>
       </div>
       <ol class="steps" id="steps" data-reveal>
-        <li class="step" style="--d:0"><div class="step__top"><span class="step__n">1</span><span class="step__t"><svg><use href="#i-clock"/></svg>~20 sec</span></div><h3>Pick a cut, a barber and a time</h3><p>Every free slot for the next two weeks, live. No account, no app.</p></li>
-        <li class="step" style="--d:1"><div class="step__top"><span class="step__n">2</span><span class="step__t"><svg><use href="#i-clock"/></svg>~20 sec</span></div><h3>Hold it with a $10 deposit</h3><p>It comes off your bill on the day. Cancel more than 24 hours out and it comes straight back.</p></li>
-        <li class="step" style="--d:2"><div class="step__top"><span class="step__n">3</span><span class="step__t"><svg><use href="#i-bell"/></svg>Automatic</span></div><h3>Get a text, turn up, sit down</h3><p>Confirmation straight away, a reminder the day before, and a link to change it any time.</p></li>
+        <li class="step" style="--d:0"><div class="step__top"><span class="step__n">1</span><span class="step__t"><svg><use href="#i-clock"/></svg>~20 sec</span></div><h3>Pick a cut, barber and time</h3><p>No account, no app.</p></li>
+        <li class="step" style="--d:1"><div class="step__top"><span class="step__n">2</span><span class="step__t"><svg><use href="#i-clock"/></svg>~20 sec</span></div><h3>Hold it with $10</h3><p>It comes off your bill.</p></li>
+        <li class="step" style="--d:2"><div class="step__top"><span class="step__n">3</span><span class="step__t"><svg><use href="#i-bell"/></svg>Automatic</span></div><h3>Get a text, then sit down</h3><p>Confirmation now, reminder the day before.</p></li>
       </ol>
     </div>
   </section>
@@ -1100,7 +1130,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
         <div class="section__head" data-reveal>
           <p class="eyebrow">After you book</p>
           <h2 class="h2" id="autoTitle">You'll never wonder <em>if you're booked.</em></h2>
-          <p class="lede">A text the moment you book, a nudge before you're due, and one link to move it if plans change. Tap one to see what lands on your phone.</p>
+          <p class="lede">A text when you book, a reminder before, and one link to change it.</p>
         </div>
         <div class="auto-tabs" role="tablist" aria-label="Automated messages" id="autoTabs"></div>
         <p class="auto-foot"><svg width="16" height="16"><use href="#i-info"/></svg>Example messages. Reply STOP any time and the reminders stop.</p>
@@ -1120,15 +1150,15 @@ html.is-modal,html.is-modal body{overflow:hidden}
       <div>
         <div class="section__head" data-reveal style="margin-bottom:0">
           <p class="eyebrow">The waitlist</p>
-          <h2 class="h2" id="refillTitle">Fully booked? <em>Grab the next chair that frees up.</em></h2>
-          <p class="lede">Join the waitlist for the day you want. If someone cancels you get a text, and the first to tap takes the chair. Here's how Jordan got his Thursday cut.</p>
+          <h2 class="h2" id="refillTitle">Fully booked? <em>Join the waitlist.</em></h2>
+          <p class="lede">When a chair frees up, you get a text. First to tap takes it.</p>
         </div>
         <ol class="timeline" id="timeline">
-          <li class="tl"><span class="tl__time">9:40pm</span><span class="node"></span><div><b>Jordan joins the waitlist</b><p>Thursday's full, so he asks for any morning spot. Ten seconds.</p></div></li>
-          <li class="tl"><span class="tl__time">7:04am</span><span class="node"></span><div><b>A 10:30 chair frees up</b><p>Someone moves their booking from their reminder text</p></div></li>
-          <li class="tl"><span class="tl__time">7:05am</span><span class="node"></span><div><b>Jordan gets a text</b><p>Everyone on the list hears at the same time. Fair go.</p></div></li>
-          <li class="tl"><span class="tl__time">7:19am</span><span class="node"></span><div><b>He taps and takes it</b><p>Two taps and the $10 deposit. The others hear it's gone.</p></div></li>
-          <li class="tl"><span class="tl__time">10:30am</span><span class="node"></span><div><b>In the chair</b><p>Skin fade with Marco, the day he wanted it</p></div></li>
+          <li class="tl"><span class="tl__time">9:40pm</span><span class="node"></span><div><b>Jordan joins the waitlist</b><p>Any morning, any barber.</p></div></li>
+          <li class="tl"><span class="tl__time">7:04am</span><span class="node"></span><div><b>A 10:30 chair frees up</b><p>Someone moves their booking.</p></div></li>
+          <li class="tl"><span class="tl__time">7:05am</span><span class="node"></span><div><b>Jordan gets a text</b><p>Everyone hears at once.</p></div></li>
+          <li class="tl"><span class="tl__time">7:19am</span><span class="node"></span><div><b>He taps and takes it</b><p>Two taps and it's his.</p></div></li>
+          <li class="tl"><span class="tl__time">10:30am</span><span class="node"></span><div><b>In the chair</b><p>Skin fade with Marco.</p></div></li>
         </ol>
       </div>
       <div class="board" data-reveal>
@@ -1159,7 +1189,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Reviews</p>
-        <h2 class="h2" id="revTitle">What clients say after the chair.</h2>
+        <h2 class="h2" id="revTitle">What clients <em>say.</em></h2>
       </div>
       <div class="reviews">
         <figure class="review" data-reveal style="--d:0"><div class="stars-row" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Booked at 11pm, got a reminder the next morning, in and out on my lunch break. Best fade I've had in years.</blockquote><figcaption><span>Sample review</span><span class="mono">Google</span></figcaption></figure>
@@ -1168,7 +1198,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
       </div>
       <p class="sample-note"><svg width="14" height="14"><use href="#i-info"/></svg>Sample reviews shown for this demo.</p>
       <div class="ask" data-reveal>
-        <div><h3>Just had a cut? Tell us how we went.</h3><p>You'll get this by text after every visit. Takes ten seconds.</p></div>
+        <div><h3>Just had a cut? Rate it.</h3><p>Takes ten seconds.</p></div>
         <div class="rate" id="rate" role="radiogroup" aria-label="Rate your visit"></div>
         <div class="ask__result" id="askResult" hidden></div>
       </div>
@@ -1180,7 +1210,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Visit</p>
-        <h2 class="h2" id="visitTitle">Hours and where to find us.</h2>
+        <h2 class="h2" id="visitTitle">Find <em>us.</em></h2>
       </div>
       <div class="visit">
         <div class="visit__info" data-reveal>
@@ -1220,13 +1250,13 @@ html.is-modal,html.is-modal body{overflow:hidden}
       <div data-reveal>
         <div class="section__head" style="margin-bottom:0">
           <p class="eyebrow">Groups and enquiries</p>
-          <h2 class="h2" id="contactTitle">Wedding party, group booking or just a question?</h2>
-          <p class="lede">Send it through and we will come back to you. You won't be left waiting on a reply.</p>
+          <h2 class="h2" id="contactTitle">Groups and <em>questions.</em></h2>
+          <p class="lede">Wedding party, group booking or anything else. We reply fast.</p>
         </div>
         <ul class="promise">
-          <li><span class="ico"><svg><use href="#i-msg"/></svg></span><div><b>Instant reply</b>You get a text straight away so you know it landed.</div></li>
-          <li><span class="ico"><svg><use href="#i-user"/></svg></span><div><b>A real person next</b>A barber calls or texts you within business hours.</div></li>
-          <li><span class="ico"><svg><use href="#i-bell"/></svg></span><div><b>We don't drop the ball</b>If times still need sorting, we check back in so nothing slips.</div></li>
+          <li><span class="ico"><svg><use href="#i-msg"/></svg></span><div><b>Instant reply</b>A text right away.</div></li>
+          <li><span class="ico"><svg><use href="#i-user"/></svg></span><div><b>A real person</b>A barber follows up the same day.</div></li>
+          <li><span class="ico"><svg><use href="#i-bell"/></svg></span><div><b>We follow through</b>Not sorted yet? We check back.</div></li>
         </ul>
       </div>
       <div class="form-card" data-reveal>
@@ -1256,14 +1286,14 @@ html.is-modal,html.is-modal body{overflow:hidden}
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Questions</p>
-        <h2 class="h2" id="faqTitle">The short answers.</h2>
+        <h2 class="h2" id="faqTitle">Good to <em>know.</em></h2>
       </div>
       <div class="faq" data-reveal>
-        <details><summary>Do I need to book?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">No. Walk in if a chair is free. Booking guarantees your time and takes less than a minute.</p></details>
-        <details><summary>Why is there a $10 deposit?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">A no-show is a chair nobody else could take. The deposit comes off your bill on the day, and it is refunded in full if you cancel more than 24 hours ahead. Regulars with a clean record skip it.</p></details>
-        <details><summary>How do I change or cancel?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">Use the link in your confirmation or reminder text. More than 24 hours out: full refund. Between 2 and 24 hours: the deposit stays as credit for next time. Under 2 hours or a no-show: the deposit is kept.</p></details>
-        <details><summary>A time I want is full. What now?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">Join the waitlist for that day. If someone cancels you get a text, and the first person to tap gets the chair.</p></details>
-        <details><summary>How do I pay for the cut itself?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">Card or cash at the chair. Only the deposit is taken online.</p></details>
+        <details><summary>Do I need to book?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">No. Walk in if a chair is free. Booking guarantees your time.</p></details>
+        <details><summary>Why is there a $10 deposit?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">It holds your chair and comes off your bill. Cancel 24+ hours ahead for a full refund.</p></details>
+        <details><summary>How do I change or cancel?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">Use the link in your text. 24+ hours out: full refund. 2 to 24 hours: credit. Under 2 hours: kept.</p></details>
+        <details><summary>A time I want is full. What now?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">Join the waitlist. If a chair opens, you get a text.</p></details>
+        <details><summary>How do I pay for the cut itself?<span class="pm"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary><p class="ans">Card or cash at the chair.</p></details>
       </div>
     </div>
   </section>
@@ -1272,7 +1302,7 @@ html.is-modal,html.is-modal body{overflow:hidden}
   <section class="section" data-tone="noir" style="padding-top:0">
     <div class="wrap"><div class="final" data-reveal>
       <span class="emblem" aria-hidden="true"><img src="ttt-logo.jpg" alt="" width="360" height="360"></span>
-      <div><h2>More than a <em>haircut.</em></h2><p>Precision in every cut, a hot towel to finish, and a chair that's ready when you are.</p></div>
+      <div><h2>Precision in every <em>cut.</em></h2><p>Book in under a minute. We'll text you the rest.</p></div>
       <div><button class="btn btn--primary btn--lg js-book magnetic" type="button">Book a chair <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button></div>
     </div></div>
   </section>
@@ -1335,18 +1365,18 @@ const SHOP = {
   // JS weekday: 0 = Sunday. [open, close] in hours, null = closed.
   hours: {0:[10,15],1:null,2:[9,19],3:[9,19],4:[9,20],5:[9,19],6:[8,16]},
   services: [
-    {id:"fade",cat:"cuts",name:"Skin fade",desc:"Clippers down to the skin, blended up, finished with scissors.",min:45,price:50,tag:"Most booked"},
-    {id:"taper",cat:"cuts",name:"Taper fade",desc:"Short back and sides that tapers into the neckline. Cleaner than a buzz, softer than a skin fade.",min:40,price:46},
-    {id:"crop",cat:"cuts",name:"Textured crop",desc:"Short, choppy top with a blunt fringe and faded sides. Low effort in the morning.",min:45,price:48,tag:"Trending"},
-    {id:"classic",cat:"cuts",name:"Classic cut",desc:"Scissor or clipper cut, styled how you wear it.",min:30,price:42},
-    {id:"scissor",cat:"cuts",name:"Long scissor cut",desc:"For longer hair that needs shape, weight and texture.",min:45,price:55},
-    {id:"buzz",cat:"cuts",name:"Buzz cut",desc:"One grade all over, neck and edges cleaned up.",min:20,price:30},
-    {id:"kids",cat:"cuts",name:"Kids cut",desc:"Under 12s. Patient chair, no rush.",min:30,price:30},
-    {id:"combo",cat:"beard",name:"Cut and beard",desc:"Any cut plus a beard shape and line-up.",min:60,price:68,tag:"Best value"},
-    {id:"beard",cat:"beard",name:"Beard trim",desc:"Shape, line-up and a hot towel finish.",min:20,price:25},
-    {id:"shave",cat:"beard",name:"Hot towel shave",desc:"Straight razor, hot towels, the full ritual.",min:30,price:45},
-    {id:"wash",cat:"extras",name:"Wash and style",desc:"Add to any cut. Wash, scalp massage, product.",min:15,price:15},
-    {id:"brows",cat:"extras",name:"Eyebrow tidy",desc:"Quick clean-up with scissors and razor.",min:10,price:10}
+    {id:"fade",cat:"cuts",name:"Skin fade",desc:"Down to the skin, blended up.",min:45,price:50,tag:"Most booked"},
+    {id:"taper",cat:"cuts",name:"Taper fade",desc:"A clean taper into the neckline.",min:40,price:46},
+    {id:"crop",cat:"cuts",name:"Textured crop",desc:"Short textured top, faded sides.",min:45,price:48,tag:"Trending"},
+    {id:"classic",cat:"cuts",name:"Classic cut",desc:"Scissor or clipper, your way.",min:30,price:42},
+    {id:"scissor",cat:"cuts",name:"Long scissor cut",desc:"Shape and texture for longer hair.",min:45,price:55},
+    {id:"buzz",cat:"cuts",name:"Buzz cut",desc:"One grade all over.",min:20,price:30},
+    {id:"kids",cat:"cuts",name:"Kids cut",desc:"Under 12s. No rush.",min:30,price:30},
+    {id:"combo",cat:"beard",name:"Cut and beard",desc:"Any cut plus a beard shape.",min:60,price:68,tag:"Best value"},
+    {id:"beard",cat:"beard",name:"Beard trim",desc:"Shape, line-up, hot towel.",min:20,price:25},
+    {id:"shave",cat:"beard",name:"Hot towel shave",desc:"Straight razor and hot towels.",min:30,price:45},
+    {id:"wash",cat:"extras",name:"Wash and style",desc:"Wash, scalp massage, product.",min:15,price:15},
+    {id:"brows",cat:"extras",name:"Eyebrow tidy",desc:"A quick, clean tidy.",min:10,price:10}
   ],
   barbers: [
     {id:"marco",name:"Marco",ini:"MA",role:"Owner, head barber",tags:["Skin fades","Hot towel shaves"],off:[1,3]},
@@ -1434,6 +1464,7 @@ function nextFree(barberId, count, duration=30){
 function renderStatus(){
   const n = new Date(), h = openHours(n), m = nowMins();
   const el = $("#status"), t = $("#statusText");
+  if (!el || !t) return;
   if (h && m >= h[0]*60 && m < h[1]*60){ el.classList.add("is-open"); t.textContent = `Open now, until ${fmtTime(h[1]*60)}`; return; }
   el.classList.remove("is-open");
   for (let i=0;i<8;i++){
@@ -1453,6 +1484,7 @@ function renderHours(){
 /* ================= Hero next slots + ticker ================= */
 function renderNext(){
   const slots = nextFree("any", 4, 30);
+  if (!$("#nextSlots")){ if (slots[0]) $("#barNext").textContent = `${relDay(slots[0].d)} ${fmtTimeFull(slots[0].mins)}`; return; }
   $("#nextSlots").innerHTML = slots.map((s,i) => `
     <button class="next-slot" type="button" style="--i:${i}" data-day="${dayKey(s.d)}" data-mins="${s.mins}" data-barber="${s.barber.id}">
       <span class="t">${fmtTimeFull(s.mins)}</span>
@@ -2065,8 +2097,10 @@ function setupMark(){
 
 /* ================= Header, menu, nav highlighting, progress ================= */
 const header = $("#siteHeader"), bar = $("#poleRail"), bookbar = $("#bookbar");
+const collars = $$(".side-pole .collar");
 function onScroll(){
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  const pr = h > 0 ? y/h : 0; collars.forEach(c => c.style.transform = `translateY(${(pr * (innerHeight - 64) + 20).toFixed(1)}px)`);
   header.classList.toggle("is-scrolled", y > 8);
   bar.style.setProperty("--p", h > 0 ? (y/h).toFixed(4) : 0);
   bookbar.classList.toggle("is-on", y > innerHeight * 0.55);
